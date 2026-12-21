@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Max Heart Rate Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <!-- Top Right Theme Toggle -->
+  <header class="top-bar">
+    <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark/light mode" title="Toggle theme">
+      <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2"></path><path d="M12 20v2"></path>
+        <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+        <path d="M2 12h2"></path><path d="M20 12h2"></path>
+        <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+      </svg>
+      <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Main Centered Container -->
+  <main class="container">
+    <div class="greeting">
+      <h1><span class="gradient-text">Max Heart Rate</span></h1>
+      <p class="subtitle">
+        Enter a date of birth to calculate using the HUNT formula: <strong>211 − (0.64 × age)</strong>
+      </p>
+    </div>
+
+    <!-- Gemini-style Startup Input Box -->
+    <div class="input-wrapper">
+      <input
+        type="text"
+        id="dob-input"
+        placeholder="e.g., July 4, 1998 · 1998-07-04 · 4th July 1998"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="clear-btn" class="clear-btn hidden" aria-label="Clear input" title="Clear">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Dynamic Output Area -->
+    <div id="result-card" class="result-card hidden">
+      <div class="result-top">
+        <div class="mhr-display">
+          <span id="mhr-value" class="mhr-number">--</span>
+          <span class="mhr-unit">bpm</span>
+        </div>
+        <div class="details">
+          <p>Recognized DOB: <strong id="parsed-dob-value">--</strong></p>
+          <p>Exact Age: <strong id="exact-age-value">--</strong></p>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Formula Breakdown -->
+      <div class="breakdown">
+        <p class="breakdown-title">Calculation Breakdown (not rounded off)</p>
+        <p class="eq-line" id="eq-step-1">0.64 × age = <strong>--</strong></p>
+        <p class="eq-line" id="eq-step-2">211 − product = <strong>--</strong></p>
+      </div>
+    </div>
+
+    <div id="error-text" class="error-text hidden">
+      Could not recognize that date. Try something like "July 4 1998" or "1998-07-04".
+    </div>
+  </main>
+
+<!-- Brand Logo (Bottom Left) -->
+  <img src="mep.png" alt="Brand Logo" class="brand-logo" />
+
+  <script src="script.js"></script>
+</body>
+</html>

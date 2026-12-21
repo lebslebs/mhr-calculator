@@ -1,0 +1,280 @@
+/* Theme Variables */
+:root[data-theme="dark"] {
+  --bg-color: #131314;
+  --surface-color: #1e1f20;
+  --surface-hover: #282a2c;
+  --text-primary: #e3e3e3;
+  --text-secondary: #9aa0a6;
+  --border-color: #333537;
+  --border-focus: #a8c7fa;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --error-color: #f28b82;
+  --gradient: linear-gradient(74deg, #4285f4 0%, #9b72cb 50%, #d96570 100%);
+}
+
+:root[data-theme="light"] {
+  --bg-color: #ffffff;
+  --surface-color: #f0f4f9;
+  --surface-hover: #e2e7ed;
+  --text-primary: #1f1f1f;
+  --text-secondary: #5f6368;
+  --border-color: #dde3ea;
+  --border-focus: #4285f4;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --error-color: #d93025;
+  --gradient: linear-gradient(74deg, #1a73e8 0%, #8430ce 50%, #c5221f 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Top Bar & Theme Button */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 20px 24px;
+}
+
+.icon-btn {
+  background: var(--surface-color);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--surface-hover);
+  transform: scale(1.05);
+}
+
+/* Show/hide sun or moon icon based on theme */
+:root[data-theme="dark"] .moon-icon { display: none; }
+:root[data-theme="light"] .sun-icon { display: none; }
+
+/* Main Content */
+.container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px 10vh;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.greeting {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.greeting h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.gradient-text {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Gemini-Style Pill Input */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  align-items: center;
+}
+
+#dob-input {
+  width: 100%;
+  padding: 20px 56px 20px 28px;
+  font-size: 1.05rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--surface-color);
+  border: 1px solid transparent;
+  border-radius: 32px;
+  outline: none;
+  box-shadow: var(--shadow);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#dob-input::placeholder {
+  color: var(--text-secondary);
+}
+
+#dob-input:hover {
+  background-color: var(--surface-hover);
+}
+
+#dob-input:focus {
+  background-color: var(--surface-color);
+  border-color: var(--border-focus);
+}
+
+.clear-btn {
+  position: absolute;
+  right: 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clear-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+/* Result Card */
+.result-card {
+  margin-top: 32px;
+  width: 100%;
+  max-width: 640px;
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+.result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.mhr-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.mhr-number {
+  font-size: 3.5rem;
+  font-weight: 600;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1;
+}
+
+.mhr-unit {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+/* Breakdown Section */
+.breakdown {
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.breakdown-title {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.eq-line {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.error-text {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  color: var(--error-color);
+  text-align: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bottom-Left Brand Logo */
+.brand-logo {
+  position: fixed;
+  bottom: 20px;
+  left: 24px;
+  height: 36px;       /* Adjust size as needed */
+  width: auto;
+  opacity: 0.9;
+  z-index: 10;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.brand-logo:hover {
+  opacity: 1;
+  transform: scale(1.03);
+
+/* Example: if your logo is dark, invert it to white in dark mode */
+:root[data-theme="dark"] .brand-logo {
+  filter: invert(1);
+}
